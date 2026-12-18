@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LastNumber404 BVE プラグイン公開ホームページ</title>
+  <meta name="description" content="LastNumber404 が公開する BVE Trainsim 6 / 5.8 向けプラグイン（UnicornWindowView・MTCforUnicornCATS・WebController.BveEX）の公式ポータルページ。">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .bg-hero-glow {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(20, 184, 166, 0.14), transparent 44%),
+        radial-gradient(circle at 84% 6%, rgba(56, 189, 248, 0.10), transparent 38%);
+    }
+    #site-content.gate-locked {
+      display: none;
+    }
+  </style>
+</head>
+<body id="top" class="antialiased bg-hero-glow selection:bg-teal-500/30 selection:text-teal-200 min-h-screen flex flex-col">
+
+  <!-- Entry Confirmation Gate (ボタンを押下するまで本編ページを非表示) -->
+  <div id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#0b1120]">
+    <div class="w-full max-w-2xl rounded-2xl border border-teal-500/40 bg-slate-900/95 p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 text-center sm:text-left">
+        <span class="inline-flex h-10 px-2.5 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-sky-600 text-xs font-extrabold tracking-wider text-slate-950 shadow-sm">LN404</span>
+        <h1 id="entry-gate-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">LastNumber404 BVE プラグイン公開ホームページ</h1>
+      </div>
+
+      <div class="rounded-xl border border-cyan-400/50 bg-gradient-to-r from-indigo-950/90 via-slate-900/90 to-cyan-950/85 p-4 sm:p-5 text-center">
+        <p class="text-base sm:text-lg font-extrabold leading-relaxed text-white">
+          このページと公開中のプラグインは全て<br class="sm:hidden"><span class="text-cyan-300">Gemini4Neon(Task)</span>が作成しました
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-slate-700/80 bg-slate-950/75 p-4 sm:p-5 text-sm sm:text-[15px] leading-relaxed text-slate-200 space-y-3">
+        <p>
+          公開中のプラグインは、車両・路線データ、BVE本体の全てのファイルに対して改変を行いません。
+        </p>
+        <p>
+          また、バックグラウンドで、個人データや運転データを外部に無線送信する事はありません<br>
+          <span class="text-slate-300">（有線接続時の連動に必要な情報のみ、お使いのPCに接続された外部端末とローカル送受信します。外部端末からお使いのPC以外の場所にデータを送信する事はありません。自動更新確認は最新バージョン情報の取得のみに使用します）。</span>
+        </p>
+      </div>
+
+      <div class="pt-1">
+        <button type="button" id="entry-gate-confirm-btn" class="w-full rounded-xl bg-gradient-to-r from-teal-500 to-sky-500 px-6 py-4 text-base font-extrabold text-slate-950 hover:from-teal-400 hover:to-sky-400 active:scale-[0.99] transition shadow-lg shadow-teal-500/20 cursor-pointer">
+          上記内容を確認した
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal Content -->
+  <div id="site-content" class="gate-locked flex-1 flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <a href="#top" class="flex items-center gap-2.5 text-slate-100 hover:text-white transition">
+          <span class="inline-flex h-8 px-2 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-sky-600 text-xs font-extrabold tracking-wide text-slate-950 shadow-sm">LN404</span>
+          <span class="text-sm sm:text-base font-bold tracking-tight">BVE プラグイン公開ホームページ</span>
+        </a>
+        <button type="button" id="reopen-gate-header-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-teal-500/50 hover:text-teal-200 transition cursor-pointer">
+          <span>確認画面を再表示</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+      <!-- Hero Banner -->
+      <section aria-label="サイト概要" class="relative overflow-hidden rounded-2xl border-2 border-cyan-400/60 bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/90 p-5 sm:p-7 shadow-[0_0_28px_rgba(34,211,238,0.20)]">
+        <div class="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-cyan-400/20 blur-3xl"></div>
+        <div class="relative space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/70 bg-gradient-to-r from-cyan-400 via-sky-300 to-fuchsia-300 px-3 py-0.5 text-xs font-black tracking-wide text-slate-950 shadow-sm">
+              <span>BUILT WITH Gemini4 NEON(タスク)</span>
+            </span>
+            <span class="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-300">車両・路線データ非改変</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-snug">
+            LastNumber404 <span class="bg-gradient-to-r from-cyan-300 via-sky-300 to-teal-300 bg-clip-text text-transparent">BVE プラグイン公開一覧</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+            BVE Trainsim 6 / 5.8 向けに公開しているプラグインデータの一覧です。詳細な導入手順・仕様・ダウンロードは各プラグインの公開ページをご覧ください。
+          </p>
+        </div>
+      </section>
+
+      <!-- Plugin List (Simple Description + Page Link Only) -->
+      <section aria-label="公開プラグイン一覧" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- UnicornWindowView -->
+        <article class="flex flex-col justify-between rounded-2xl border border-teal-500/35 bg-slate-900/90 p-5 sm:p-6 shadow-xl hover:border-teal-400/70 transition">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-sky-500 text-xs font-extrabold text-slate-950 shadow">UWV</span>
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">UnicornWindowView</h2>
+                  <p class="text-[11px] font-semibold text-slate-400">BveEX 2.0 拡張・外部表示</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Unicorn式 C-ATS / 1号型ATS・32×16 LED ドットマトリクス・速度計・電流計・MTC実機連動モニターを、USB有線接続のスマホ・タブレットやPCブラウザ・OBSへリアルタイム表示する BveEX 2.0 プラグインです。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <a href="https://lastnumber404.github.io/UnicornWindowView/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-500 to-sky-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 hover:from-teal-400 hover:to-sky-400 transition shadow">
+              <span>公開ページを開く</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- MTCforUnicornCATS -->
+        <article class="flex flex-col justify-between rounded-2xl border border-sky-500/35 bg-slate-900/90 p-5 sm:p-6 shadow-xl hover:border-sky-400/70 transition">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-400 text-xs font-extrabold text-slate-950 shadow">MTC</span>
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">MTCforUnicornCATS</h2>
+                  <p class="text-[11px] font-semibold text-slate-400">単体入力プラグイン・PS2 MTC</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              PS2 用マルチトレインコントローラ（MTC）を WinUSB 標準署名ドライバで直接使用する単体入力プラグインです。Unicorn式C-ATS 専用で、戸閉・停車予告点滅および C-ATS / 1号型ATS ランプの同期点灯に対応しています。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <a href="https://lastnumber404.github.io/MTCforUnicornCATS/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 hover:from-sky-300 hover:to-teal-300 transition shadow">
+              <span>公開ページを開く</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- WebController.BveEX -->
+        <article class="flex flex-col justify-between rounded-2xl border border-cyan-500/35 bg-slate-900/90 p-5 sm:p-6 shadow-xl hover:border-cyan-400/70 transition">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-teal-400 text-xs font-extrabold text-slate-950 shadow">WC</span>
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">WebController.BveEX</h2>
+                  <p class="text-[11px] font-semibold text-slate-400">BveEX 2.0 拡張・スマホ操作</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              USB有線接続したスマートフォン・タブレットのブラウザを、BVE のマスコン・警笛・レバーサ・ATSキーコントローラーとして操作できる BveEX 2.0 プラグインです。ノッチ自動判定やキー割当カスタマイズに対応しています。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <a href="https://lastnumber404.github.io/WebController/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 hover:from-cyan-300 hover:to-teal-300 transition shadow">
+              <span>公開ページを開く</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/70">
+      <div class="mx-auto flex max-w-5xl flex-col sm:flex-row items-center justify-between gap-3 px-4 py-5 sm:px-6 text-xs text-slate-400">
+        <div>LastNumber404 BVE Plugin Portal — Copyright &copy; 2026 LastNumber404</div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" id="reopen-gate-footer-btn" class="text-teal-300 hover:text-teal-200 underline cursor-pointer">確認画面を再表示</button>
+          <a href="https://x.com/LastNumber_404" target="_blank" rel="noopener noreferrer" class="hover:text-slate-200 transition">不具合報告・お問い合わせ (X DM)</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const entryGate = document.getElementById('entry-gate');
+      const siteContent = document.getElementById('site-content');
+      const gateConfirmBtn = document.getElementById('entry-gate-confirm-btn');
+      const reopenHeaderBtn = document.getElementById('reopen-gate-header-btn');
+      const reopenFooterBtn = document.getElementById('reopen-gate-footer-btn');
+
+      function unlockGate() {
+        entryGate.classList.add('hidden');
+        siteContent.classList.remove('gate-locked');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function lockGate() {
+        siteContent.classList.add('gate-locked');
+        entryGate.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      gateConfirmBtn.addEventListener('click', unlockGate);
+      reopenHeaderBtn.addEventListener('click', lockGate);
+      reopenFooterBtn.addEventListener('click', lockGate);
+    })();
+  </script>
+</body>
+</html>
